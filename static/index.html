@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal — Customer Intelligence</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside><a class="brand" href="#overview"><span class="mark">◉</span> signal<span class="dot">.</span></a><nav><a href="#overview" class="active">Overview</a><a href="#diagnostics">Diagnostics</a><a href="#assistant">Ask Signal</a><a href="#model">Model lab</a></nav><div class="sidebar-note"><span class="live"></span> Amazon Reviews ’23<br><small>Research dataset</small></div></aside>
+<main id="overview">
+<header><div><p class="eyebrow">CUSTOMER INTELLIGENCE</p><h1>Listen closer<span class="dot">.</span></h1><p class="intro">Find the story behind every customer experience.</p></div><label class="selector">Product <select id="product"><option value="">All products</option></select></label></header>
+<div id="status" role="status"></div>
+<section class="hero">
+<div><p class="eyebrow">CUSTOMER PULSE</p><h2 id="average">—</h2><p>Average customer rating</p><div class="stars" id="stars">★★★★★</div><small id="total">Loading reviews…</small></div><div class="hero-chart"><div class="orb"><div></div><div></div><div></div><span id="pulse">—</span></div><p>Positive and neutral share</p></div>
+</section>
+<section class="cards"><article><p>Reviews analyzed</p><strong id="volume">—</strong></article><article><p>Low ratings</p><strong id="negative">—</strong></article><article><p>Verified purchases</p><strong id="verified">—</strong></article></section>
+<section id="diagnostics"><div class="section-title"><h2>What customers feel.</h2><span>Review diagnostics</span></div><div class="grid"><article class="panel"><h3>Rating over time</h3><div id="trend" class="chart"></div></article><article class="panel"><h3>Rating distribution</h3><div id="distribution"></div></article><article class="panel"><h3>Recurring complaints</h3><p class="muted">Keyword signals in reviews rated 1–2 stars.</p><div id="topics"></div></article><article class="panel"><h3>Customer voices</h3><div id="voices"></div></article></div></section>
+<section id="assistant" class="ask"><div><p class="eyebrow">REVIEW INTELLIGENCE</p><h2>Curiosity is a<br>good starting point.</h2><p>Ask a question. Follow the evidence.</p></div><form id="question-form"><label for="question">What do you want to understand?</label><div class="input-row"><input id="question" required minlength="3" maxlength="500" placeholder="Why are customers unhappy?"><button type="submit">→</button></div><div id="response" aria-live="polite"></div></form></section>
+<section id="model"><div class="section-title"><h2>Model lab</h2><button id="evaluate">Evaluate classifier</button></div><div class="panel" id="metrics">Train a sentiment classifier on your imported reviews and inspect held-out performance.</div></section>
+<footer>Signal / Customer intelligence research project</footer></main><script type="module" src="/app.js"></script></body></html>
