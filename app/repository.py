@@ -10,6 +10,9 @@ CREATE TABLE IF NOT EXISTS reviews (
     date TEXT NOT NULL, verified INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS reviews_product ON reviews(product);
+CREATE TABLE IF NOT EXISTS products (
+    id TEXT PRIMARY KEY, title TEXT NOT NULL, store TEXT NOT NULL
+);
 """
 
 
@@ -28,3 +31,9 @@ def reviews(product=None):
         else:
             rows = db.execute("SELECT * FROM reviews")
         return [dict(row) for row in rows]
+
+
+def product_catalog():
+    with connect() as db:
+        return {row["id"]: {"title": row["title"], "store": row["store"]}
+                for row in db.execute("SELECT * FROM products")}

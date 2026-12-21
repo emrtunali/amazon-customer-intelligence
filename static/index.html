@@ -1,20 +1,111 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Signal — Customer Intelligence</title>
-<link rel="stylesheet" href="/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101711">
+  <title>Signal — Customer intelligence</title>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/views.css">
 </head>
 <body>
-<aside><a class="brand" href="#overview"><span class="mark">◉</span> signal<span class="dot">.</span></a><nav><a href="#overview" class="active">Overview</a><a href="#diagnostics">Diagnostics</a><a href="#assistant">Ask Signal</a><a href="#model">Model lab</a></nav><div class="sidebar-note"><span class="live"></span> Amazon Reviews ’23<br><small>Research dataset</small></div></aside>
-<main id="overview">
-<header><div><p class="eyebrow">CUSTOMER INTELLIGENCE</p><h1>Listen closer<span class="dot">.</span></h1><p class="intro">Find the story behind every customer experience.</p></div><label class="selector">Product <select id="product"><option value="">All products</option></select></label></header>
-<div id="status" role="status"></div>
-<section class="hero">
-<div><p class="eyebrow">CUSTOMER PULSE</p><h2 id="average">—</h2><p>Average customer rating</p><div class="stars" id="stars">★★★★★</div><small id="total">Loading reviews…</small></div><div class="hero-chart"><div class="orb"><div></div><div></div><div></div><span id="pulse">—</span></div><p>Positive and neutral share</p></div>
-</section>
-<section class="cards"><article><p>Reviews analyzed</p><strong id="volume">—</strong></article><article><p>Low ratings</p><strong id="negative">—</strong></article><article><p>Verified purchases</p><strong id="verified">—</strong></article></section>
-<section id="diagnostics"><div class="section-title"><h2>What customers feel.</h2><span>Review diagnostics</span></div><div class="grid"><article class="panel"><h3>Rating over time</h3><div id="trend" class="chart"></div></article><article class="panel"><h3>Rating distribution</h3><div id="distribution"></div></article><article class="panel"><h3>Recurring complaints</h3><p class="muted">Keyword signals in reviews rated 1–2 stars.</p><div id="topics"></div></article><article class="panel"><h3>Customer voices</h3><div id="voices"></div></article></div></section>
-<section id="assistant" class="ask"><div><p class="eyebrow">REVIEW INTELLIGENCE</p><h2>Curiosity is a<br>good starting point.</h2><p>Ask a question. Follow the evidence.</p></div><form id="question-form"><label for="question">What do you want to understand?</label><div class="input-row"><input id="question" required minlength="3" maxlength="500" placeholder="Why are customers unhappy?"><button type="submit">→</button></div><div id="response" aria-live="polite"></div></form></section>
-<section id="model"><div class="section-title"><h2>Model lab</h2><button id="evaluate">Evaluate classifier</button></div><div class="panel" id="metrics">Train a sentiment classifier on your imported reviews and inspect held-out performance.</div></section>
-<footer>Signal / Customer intelligence research project</footer></main><script type="module" src="/app.js"></script></body></html>
+  <aside class="sidebar">
+    <a href="#overview" class="brand"><span class="brand-symbol"><i></i><i></i><i></i></span>signal<span>.</span></a>
+    <p class="workspace">PRODUCT INTELLIGENCE</p>
+    <nav aria-label="Main navigation">
+      <a href="#overview"><span>◈</span> Overview</a>
+      <a href="#journey"><span>↝</span> Customer journey</a>
+      <a href="#products"><span>▤</span> Products</a>
+      <a href="#opportunities"><span>✳</span> Opportunities</a>
+      <a href="#assistant"><span>✦</span> AI analyst</a>
+      <a href="#model"><span>◎</span> Model studio</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="dataset-label"><span class="status-dot"></span><div>Amazon Reviews '23<small>All Beauty · Research dataset</small></div></div>
+      <a class="api-link" href="/docs" target="_blank" rel="noopener">API documentation ↗</a>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="crumb"><span>Workspace</span><span> / </span><strong id="page-title">Overview</strong></div>
+      <div class="filter-wrap"><label for="product">Scope</label><select id="product"><option value="">All reviews</option></select></div>
+    </header>
+    <p id="status" class="notice" role="status" hidden></p>
+    <section id="overview" class="view" data-title="Overview">
+      <div class="page-heading"><div><p class="eyebrow">THE CUSTOMER PULSE</p><h1>Listen closer<span class="accent">.</span></h1><p>Turn customer feedback into confident product decisions.</p></div><span class="scope-label">Amazon · All Beauty</span></div>
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CUSTOMER SENTIMENT</p><div class="hero-number"><span id="average">—</span><span class="out-of">/ 5</span></div>
+          <div id="stars" class="stars" aria-hidden="true"></div><p id="total">Waiting for data</p>
+          <a href="#journey" class="hero-link">Explore the customer experience <span>↗</span></a>
+        </div>
+        <div class="pulse-wrap">
+          <div class="pulse-orbit"><div class="orbit-ring"></div><div class="orbit-ring inner"></div><div class="pulse-center"><strong id="pulse">—</strong><span>Positive & neutral</span></div><span class="orbit-light"></span></div>
+        </div>
+      </div>
+      <div class="metric-grid">
+        <article class="metric"><div class="metric-label">Reviews analyzed <span>↗</span></div><strong id="volume">—</strong><small>Unique, valid reviews</small></article>
+        <article class="metric"><div class="metric-label">Low ratings <span>↓</span></div><strong id="negative">—</strong><small>1–2 star experiences</small></article>
+        <article class="metric"><div class="metric-label">Verified purchases <span>✓</span></div><strong id="verified">—</strong><small>Purchase verified by platform</small></article>
+      </div>
+      <div class="section-heading"><h2>Signals over time</h2><span>Historical feedback</span></div>
+      <div class="overview-grid">
+        <article class="panel"><div class="panel-heading"><div><h3>Customer rating</h3><p>Monthly average · hover to inspect</p></div><select id="trend-window" aria-label="Trend period"><option value="24">Last 24 months</option><option value="60">Last 60 months</option><option value="0">All time</option></select></div><div id="trend" class="chart"></div></article>
+        <article class="panel"><h3>Rating distribution</h3><p class="muted">All ratings in the selected scope</p><div id="distribution" class="bars"></div></article>
+      </div>
+      <div class="section-heading"><h2>What needs attention</h2><a href="#opportunities">View opportunities ↗</a></div>
+      <div id="overview-opportunities" class="insight-grid"></div>
+    </section>
+    <section id="journey" class="view" data-title="Customer journey" hidden>
+      <div class="page-heading"><div><p class="eyebrow">EXPERIENCE MAP</p><h1>Every moment matters<span class="accent">.</span></h1><p>Trace complaint signals across five customer experience stages.</p></div></div>
+      <div class="notice">Stages are inferred from review language. A review can match multiple stages; this map does not represent tracked customer sessions.</div>
+      <div id="journey-map" class="journey-map"></div>
+      <div class="panel wide-panel"><h3 id="journey-title">Explore a stage</h3><p id="journey-action" class="muted"></p><div id="journey-evidence" class="evidence-grid"></div></div>
+    </section>
+    <section id="products" class="view" data-title="Products" hidden>
+      <div class="page-heading"><div><p class="eyebrow">PRODUCT INTELLIGENCE</p><h1>See the outliers<span class="accent">.</span></h1><p>Find products with consistently high complaint rates and compare their feedback.</p></div></div>
+      <div class="notice">Risk is the 95% Wilson lower bound of the low-rating share. It accounts for sample size and is a descriptive measure of review risk.</div>
+      <article class="panel">
+        <div class="panel-heading"><div><h3>Product risk explorer</h3><p>Choose up to four products for comparison.</p></div><div class="toolbar"><input id="product-search" type="search" placeholder="Search products"><select id="min-reviews" aria-label="Minimum reviews"><option value="3">3+ reviews</option><option value="5">5+ reviews</option><option value="10">10+ reviews</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Compare</th><th>Product</th><th>Reviews</th><th>Avg rating</th><th>Low ratings</th><th>Risk bound</th><th>Top signal</th></tr></thead><tbody id="product-rows"></tbody></table></div>
+        <div class="pagination"><button class="secondary" id="prev-page">← Previous</button><span id="product-page"></span><button class="secondary" id="next-page">Next →</button></div>
+      </article>
+      <div class="section-heading"><h2>Side-by-side comparison</h2><button class="secondary" id="clear-comparison">Clear selection</button></div>
+      <div id="comparison" class="comparison-grid"></div>
+    </section>
+    <section id="opportunities" class="view" data-title="Opportunities" hidden>
+      <div class="page-heading"><div><p class="eyebrow">PRODUCT OPPORTUNITIES</p><h1>Feedback into action<span class="accent">.</span></h1><p>Prioritize improvements by complaint frequency, with review-level evidence.</p></div></div>
+      <div id="opportunity-list" class="opportunity-list"></div>
+      <div class="notice">Signals use keyword rules on low-rated reviews. Overlapping matches and false positives are possible. Validate with the linked original review excerpts.</div>
+    </section>
+    <section id="assistant" class="view" data-title="AI analyst" hidden>
+      <div class="page-heading"><div><p class="eyebrow">REVIEW INTELLIGENCE</p><h1>Ask anything<span class="accent">.</span></h1><p>Investigate customer problems and find supporting review evidence.</p></div></div>
+      <div class="assistant-shell">
+        <div class="ask-intro"><span class="sparkle">✦</span><h2>What are you curious about?</h2><p>Start with a question or choose a topic below.</p></div>
+        <div id="prompts" class="prompt-grid">
+          <button class="prompt" data-question="What do customers say about broken products and quality?">Quality concerns ↗</button>
+          <button class="prompt" data-question="What complaints mention shipping and packaging?">Delivery issues ↗</button>
+          <button class="prompt" data-question="What do reviews say about price and value?">Price & value ↗</button>
+        </div>
+        <div id="conversation" aria-live="polite"></div>
+        <form id="question-form" class="question-form"><label for="question" class="sr-only">Ask a question</label><input id="question" required minlength="3" maxlength="500" placeholder="Ask about your customer feedback…"><button class="send-button" type="submit" aria-label="Send question">↑</button></form>
+        <p class="muted assistant-footer">Retrieval uses review text. Generated synthesis requires a configured LLM.</p>
+      </div>
+    </section>
+    <section id="model" class="view" data-title="Model studio" hidden>
+      <div class="page-heading"><div><p class="eyebrow">MACHINE LEARNING LAB</p><h1>Inside the model<span class="accent">.</span></h1><p>Understand how the low-rating text classifier performs and why it makes predictions.</p></div><button id="evaluate" class="primary">Evaluate model ↗</button></div>
+      <div id="model-status" class="notice">Evaluate the classifier on the full imported dataset to view held-out performance.</div>
+      <div id="model-results" hidden>
+        <div id="model-metrics" class="metric-grid model-metrics"></div>
+        <div class="overview-grid model-charts"><article class="panel"><h3>Confusion matrix</h3><p class="muted">Actual labels × predicted labels</p><div id="confusion"></div></article><article class="panel"><h3>Precision–recall curve</h3><p class="muted">Positive class = low rating</p><div id="pr-chart" class="chart"></div></article></div>
+        <article class="panel wide-panel"><h3>Model vocabulary</h3><p class="muted">Largest positive and negative coefficients in the logistic regression classifier.</p><div id="feature-weights" class="weight-grid"></div></article>
+      </div>
+      <article class="panel wide-panel predict-panel"><h3>Try a review</h3><p class="muted">Estimate a review's low-rating probability and inspect influential terms.</p><form id="prediction-form"><textarea id="prediction-text" required minlength="3" maxlength="5000" placeholder="The package arrived broken and the product stopped working…"></textarea><button class="primary" type="submit">Analyze text ↗</button></form><div id="prediction-result" aria-live="polite"></div></article>
+      <div class="notice">Text classification uses the review title and body. Metrics use a stratified random holdout and may overestimate generalization to unseen products or future reviews.</div>
+    </section>
+    <footer><span>Signal · Independent research project</span><span>Built on Amazon Reviews 2023</span></footer>
+  </main>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
