@@ -69,6 +69,8 @@ async function load(){
     $("product").replaceChildren(new Option("All products",""),...data.products.map(p=>new Option(p,p)));
     $("product").value=selection;
     $("average").textContent=number(data.average);
+    const rounded = Math.round(data.average || 0);
+    $("stars").textContent = "★".repeat(rounded) + "☆".repeat(5-rounded);
     $("volume").textContent=number(data.total);
     $("total").textContent=number(data.total)+" customer reviews";
     $("negative").textContent=percent(data.negative_rate);
