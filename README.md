@@ -10,6 +10,7 @@ An interactive analytics and AI workspace for identifying product friction, inve
 [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
 [Features](#features) · [Model evaluation](#model-evaluation) · [Architecture](#architecture) · [Quick start](#quick-start)
@@ -254,6 +255,10 @@ The automated suite covers normalization, analytics, risk scoring, review retrie
 - Journey and opportunity categories are inferred using keyword rules. A review may match multiple stages or themes.
 - Retrieval is based on sparse lexical similarity. Its evidence set is a ranked subset of matching reviews.
 - Predicted model probabilities are uncalibrated estimates. The external LLM integration requires credentials.
+
+## License
+
+Signal's original source code and documentation are released under the [MIT License](LICENSE). Third-party datasets, review content, product information, and dependencies retain their respective terms.
 
 ## Data source and citation
 
